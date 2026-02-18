@@ -1,0 +1,41 @@
+# ============================================
+# TERROR DOS CV - Configurações de Segurança
+# ============================================
+
+# Bloquear acesso direto ao config.php
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Bloquear acesso direto ao DHRApi.php
+<Files "DHRApi.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Bloquear acesso a arquivos de backup
+<FilesMatch "\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Desabilitar listagem de diretórios
+Options -Indexes
+
+# Configurações de segurança adicionais
+<IfModule mod_headers.c>
+    # Proteção contra XSS
+    Header set X-XSS-Protection "1; mode=block"
+    
+    # Proteção contra clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+    
+    # Proteção contra MIME sniffing
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Redirecionar para HTTPS (descomente se tiver SSL)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
